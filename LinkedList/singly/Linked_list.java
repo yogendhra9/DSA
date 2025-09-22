@@ -62,6 +62,25 @@ public class Linked_list {
             }
 
         }
+        public void insertion_recursion(int val,int index)
+        {
+            head = recursive_insertion(val,index,head);
+            System.out.println(head);
+        }
+        //insert using recursion
+        public Node recursive_insertion(int val,int index,Node current)
+        {
+            if(index == 0) {
+                Node new_node = new Node(val);
+                new_node.next = current;
+                size++;
+                return new_node;
+            }
+            current.next = recursive_insertion(val,index-1,current.next);
+            return current;
+
+
+        }
         public void insert_without_tail(int val)
         {
             Node temp = head;
@@ -111,6 +130,8 @@ public class Linked_list {
             }
             return node;
         }
+
+
         public Node find(int value)
         {
             Node temp = head;
@@ -133,6 +154,20 @@ public class Linked_list {
         }
         System.out.println("END");
 
+    }
+    public Node reverseList(Node head)
+    {
+        Node prev = null;
+        Node current = head;
+        Node Next = head.next;
+        while(current!=null)
+        {
+            current.next = prev;
+            prev = current;
+            current  = Next;
+            Next  = Next.next;
+        }
+        return prev;
     }
 
 
